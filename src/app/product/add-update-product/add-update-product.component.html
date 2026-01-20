@@ -1,0 +1,357 @@
+<!--begin::Content wrapper-->
+<div class="d-flex flex-column flex-column-fluid">
+    <!--begin::Toolbar-->
+    <div id="kt_app_toolbar" class="app-toolbar pt-2 pt-lg-10">
+        <!--begin::Toolbar container-->
+        <div id="kt_app_toolbar_container" class="app-container container-fluid d-flex align-items-stretch">
+            <!--begin::Toolbar wrapper-->
+            <div class="app-toolbar-wrapper d-flex flex-stack flex-wrap gap-4 w-100">
+                <!--begin::Page title-->
+                <div class="page-title d-flex flex-column justify-content-center gap-1 me-3">
+                    <!--begin::Title-->
+                    <h1 class="page-heading d-flex flex-column justify-content-center text-dark fw-bold fs-2 m-0">
+                        Add Product</h1>
+                    <!--end::Title-->
+                    <!--begin::Breadcrumb-->
+                    <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-5 my-0">
+                        <!--begin::Item-->
+                        <li class="breadcrumb-item text-muted">Dashboard</li>
+                        <!--end::Item-->
+                        <!--begin::Item-->
+                        <li class="breadcrumb-item">
+                            <span class="bullet bg-gray-400 w-12px h-12px"></span>
+                        </li>
+                        <!--end::Item-->
+                        <!--begin::Item-->
+                        <li class="breadcrumb-item text-muted">Add Product</li>
+                        <!--end::Item-->
+                    </ul>
+                    <!--end::Breadcrumb-->
+                </div>
+                <!--end::Page title-->
+                <!--begin::Actions-->
+                <div class="d-flex align-items-center gap-2 gap-lg-3">
+                    <a href="#"
+                        class="btn btn-flex btn-outline btn-color-gray-700 btn-active-color-primary bg-body h-40px fs-7 fw-bold"
+                        data-bs-toggle="modal" data-bs-target="#kt_modal_view_users">Add Member</a>
+                    <a href="#" class="btn btn-flex btn-primary h-40px fs-7 fw-bold" data-bs-toggle="modal"
+                        data-bs-target="#kt_modal_create_campaign">New Campaign</a>
+                </div>
+                <!--end::Actions-->
+            </div>
+            <!--end::Toolbar wrapper-->
+        </div>
+        <!--end::Toolbar container-->
+    </div>
+    <!--end::Toolbar-->
+    <!--begin::Content-->
+    <div id="kt_app_content" class="app-content flex-column-fluid">
+        <!--begin::Content container-->
+        <div id="kt_app_content_container" class="app-container container-fluid">
+            <!--begin::Form-->
+            <form #productForm="ngForm" (ngSubmit)="save()" id="kt_ecommerce_add_product_form"
+                class="form d-flex flex-column flex-lg-row"
+                >
+                <!--begin::Aside column-->
+                <div class="d-flex flex-column gap-7 gap-lg-10 w-100 w-lg-300px mb-7 me-lg-10">
+                    <!--begin::Thumbnail settings-->
+                    <div class="card card-flush py-4">
+                        <!--begin::Card header-->
+                        <div class="card-header">
+                            <!--begin::Card title-->
+                            <div class="card-title">
+                                <h2>Product Image</h2>
+                            </div>
+                            <!--end::Card title-->
+                        </div>
+                        <!--end::Card header-->
+                        <!--begin::Card body-->
+                        <div class="card-body text-center pt-0">
+                            <!--begin::Image input-->
+                            <!--begin::Image input placeholder-->
+                            <style>
+                                .image-input-placeholder {
+                                    background-image: url('assets/media/svg/files/blank-image.svg');
+                                }
+
+                                [data-bs-theme="dark"] .image-input-placeholder {
+                                    background-image: url('assets/media/svg/files/blank-image-dark.svg');
+                                }
+                            </style>
+                            <!--end::Image input placeholder-->
+                            <div class="image-input image-input-empty image-input-outline image-input-placeholder mb-3"
+                                data-kt-image-input="true">
+                                <!--begin::Preview existing avatar-->
+                                <img *ngIf="formData.imagePreview else blankImage"
+                                    class="image-input-wrapper w-150px h-150px" [src]="formData.imagePreview">
+
+                                <ng-template #blankImage>
+                                    <div class="image-input-wrapper w-150px h-150px"></div>
+                                </ng-template>
+
+                                <!--end::Preview existing avatar-->
+                                <!--begin::Label-->
+                                <label
+                                    class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
+                                    data-kt-image-input-action="change" data-bs-toggle="tooltip" title="Change avatar">
+                                    <i class="ki-outline ki-pencil fs-7"></i>
+                                    <!--begin::Inputs-->
+                                    <input #fileInput type="file" name="file" accept=".png, .jpg, .jpeg"
+                                        (change)="onFileChange($event)" />
+                                    <input type="hidden" name="avatar_remove" />
+                                    <!--end::Inputs-->
+                                </label>
+                                <!--end::Label-->
+                                <!--begin::Cancel-->
+                                <span
+                                    class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
+                                    data-kt-image-input-action="cancel" data-bs-toggle="tooltip" title="Cancel avatar">
+                                    <i class="ki-outline ki-cross fs-2"></i>
+                                </span>
+                                <!--end::Cancel-->
+                                <!--begin::Remove-->
+                                <span
+                                    class="btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow"
+                                    data-kt-image-input-action="remove" data-bs-toggle="tooltip" title="Remove avatar">
+                                    <i class="ki-outline ki-cross fs-2"></i>
+                                </span>
+                                <!--end::Remove-->
+                            </div>
+                            <!--end::Image input-->
+                            <!--begin::Description-->
+                            <div class="text-muted fs-7">Set the product thumbnail image. Only *.png, *.jpg and *.jpeg
+                                image files are accepted</div>
+                            <!--end::Description-->
+                        </div>
+                        <!--end::Card body-->
+                    </div>
+                    <!--end::Thumbnail settings-->
+                    <!--begin::Status-->
+                    <div class="card card-flush py-4">
+                        <!--begin::Card header-->
+                        <div class="card-header">
+                            <!--begin::Card title-->
+                            <div class="card-title">
+                                <h2>Product Features</h2>
+                            </div>
+                            <!--end::Card title-->
+                            <!--begin::Card toolbar-->
+                            <div class="card-toolbar">
+                                <div class="rounded-circle bg-success w-15px h-15px"
+                                    id="kt_ecommerce_add_product_status"></div>
+                            </div>
+                            <!--begin::Card toolbar-->
+                        </div>
+                        <!--end::Card header-->
+                        <!--begin::Card body-->
+                        <div class="card-body pt-0">
+
+                            <ng-multiselect-dropdown [settings]="featureDropdownSettings" [data]="featureDropdownList"
+                                [(ngModel)]="featureSelectedItems" name="features" #featureField="ngModel" required>
+                            </ng-multiselect-dropdown>
+
+                            <div *ngIf="featureField.invalid && (featureField.dirty || featureField.touched)">
+                                <div *ngIf="featureField.errors?.['required']" class="text-danger">
+                                    *Please select atleast one feature.
+                                </div>
+                            </div>
+
+                            <!--begin::Description-->
+                            <div class="text-muted fs-7">Set the product status.</div>
+                            <!--end::Description-->
+                            <!--begin::Datepicker-->
+                            <div class="d-none mt-10">
+                                <label for="kt_ecommerce_add_product_status_datepicker" class="form-label">Select
+                                    publishing date and time</label>
+                                <input class="form-control" id="kt_ecommerce_add_product_status_datepicker"
+                                    placeholder="Pick date & time" />
+                            </div>
+                            <!--end::Datepicker-->
+                        </div>
+                        <!--end::Card body-->
+                    </div>
+                    <!--end::Status-->
+
+                </div>
+                <!--end::Aside column-->
+                <!--begin::Main column-->
+                <div class="d-flex flex-column flex-row-fluid gap-7 gap-lg-10">
+                    <!--begin:::Tabs-->
+                    <ul class="nav nav-custom nav-tabs nav-line-tabs nav-line-tabs-2x border-0 fs-4 fw-semibold mb-n2">
+                        <!--begin:::Tab item-->
+                        <li class="nav-item">
+                            <a class="nav-link text-active-primary pb-4 active" data-bs-toggle="tab"
+                                href="#kt_ecommerce_add_product_general">General</a>
+                        </li>
+                        <!--end:::Tab item-->
+
+                    </ul>
+                    <!--end:::Tabs-->
+                    <!--begin::Tab content-->
+                    <div class="tab-content">
+                        <!--begin::Tab pane-->
+                        <div class="tab-pane fade show active" id="kt_ecommerce_add_product_general" role="tab-panel">
+
+                            <!--begin::General options-->
+                            <div class="card card-flush py-4">
+                                <!--begin::Card header-->
+                                <div class="card-header">
+                                    <div class="card-title">
+                                        <h2>General</h2>
+                                    </div>
+                                </div>
+                                <!--end::Card header-->
+                                <!--begin::Card body-->
+                                <div class="card-body pt-0">
+
+                                    <div class="row mb-6">
+                                        <div class="col-lg-6">
+
+                                            <label class="required form-label">Product
+                                                Name</label>
+
+                                            <input type="text" class="
+                                                form-control mb-2
+                                                " placeholder="Enter product name" name="productName"
+                                                [(ngModel)]="formData.productName" #nameField="ngModel"
+                                                pattern="^(?=.*[a-zA-Z]).+$" required />
+
+                                            <div *ngIf="nameField.invalid && (nameField.dirty || nameField.touched)">
+                                                <div *ngIf="nameField.errors?.['required']" class="text-danger">
+                                                    *Name is required.
+                                                </div>
+                                                <div *ngIf="nameField.errors?.['pattern']" class="text-danger">
+                                                    *Name must contain characters only.
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="col-lg-6 fv-row">
+                                            <label class="required form-label">Product
+                                                Price</label>
+                                            <input type="number" class="form-control mb-2" placeholder="Enter price"
+                                                [(ngModel)]="formData.productPrice" name="productPrice" min="0.01"
+                                                step="0.01" #priceField="ngModel" required>
+
+                                            <div *ngIf="priceField.invalid && (priceField.dirty || priceField.touched)">
+                                                <div *ngIf="priceField.errors?.['required']" class="text-danger">
+                                                    *Price is required.
+                                                </div>
+                                                <div *ngIf="priceField.errors?.['min']" class="text-danger">
+                                                    *Price must be greater than 0.
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row mb-6">
+                                        <div class="col-lg-6 fv-row">
+                                            <label class="required form-label"><span>Product Purchase Date
+
+                                                </span></label>
+                                            <input type="date" class="form-control mb-2" name="purchaseDate"
+                                                placeholder="Select Date" [(ngModel)]="formData.purchaseDate"
+                                                #purchaseDateField="ngModel" required>
+
+                                            <div
+                                                *ngIf="purchaseDateField.invalid && (purchaseDateField.dirty || purchaseDateField.touched)">
+                                                <div *ngIf="purchaseDateField.errors?.['required']" class="text-danger">
+                                                    *Please select purchase date.
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-6 fv-row">
+                                            <label class="required form-label">Product
+                                                Size</label>
+                                            <p>
+                                                <input class="form-check-input me-1" type="radio" value="small"
+                                                    name="size" [(ngModel)]="formData.size">
+                                                <label class="ps-2 fs-5 me-5">Small</label>
+                                                <input class="form-check-input me-1" type="radio" value="medium"
+                                                    name="size" [(ngModel)]="formData.size">
+                                                <label class="ps-2 fs-5 me-5">Medium</label>
+                                                <input class="form-check-input me-1" type="radio" value="large"
+                                                    name="size" [(ngModel)]="formData.size">
+                                                <label class="ps-2 fs-5 me-5">Large</label>
+                                            </p>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row mb-6">
+
+                                        <div class="col-lg-6 fv-row">
+                                            <label class="required form-label"><span>Product Colors</span></label>
+
+                                            <div class="d-flex align-items-center mt-3">
+                                                <label class="form-check form-check-inline form-check-solid me-5"
+                                                    *ngFor="let c of colorList">
+                                                    <input class="form-check-input" type="checkbox" [value]="c.id"
+                                                        [checked]="selectedColorIds.includes(c.id)"
+                                                        (change)="onColorChange($event, c.id)">
+                                                    <span class="form-check-label">
+                                                        {{ c.name }}
+                                                    </span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div *ngIf="selectedColorIds.length === 0 && productForm.submitted"
+                                            class="text-danger">
+                                            Please select at least one color.
+                                        </div>
+
+                                        <div class="col-lg-6 fv-row">
+                                            <label class="form-label"><span>Product Description
+
+                                                </span></label>
+                                            <textarea class="form-control form-control-lg form-control-solid h-100px"
+                                                [(ngModel)]="formData.description" name="description"
+                                                #descriptionField="ngModel" required></textarea>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="card-footer d-flex justify-content-end ">
+
+                                        <button type="submit" class="btn btn-primary me-5"
+                                            [disabled]="!productForm.valid">
+                                            <i class="bi bi-check-circle me-1"></i>
+                                            {{ formData.productId === 0 ? 'Save Product' : 'Update Product' }}
+                                        </button>
+
+                                        <button type="button" class="btn btn-light btn-active-light-primary me-5"
+                                            (click)="reset()">
+                                            <i class="bi bi-arrow-clockwise me-1"></i>
+                                            Clear
+                                        </button>
+
+                                        <button type="button" class="btn btn-secondary me-2 me-5" (click)="cancel()">
+                                            <i class="bi bi-x-circle me-1"></i>
+                                            Back
+                                        </button>
+                                    </div>
+
+
+                                </div>
+                                <!--end::Card header-->
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <!--end::Tab content-->
+
+                </div>
+                <!--end::Main column-->
+            </form>
+            <!--end::Form-->
+        </div>
+        <!--end::Content container-->
+    </div>
+    <!--end::Content-->
+</div>
+<!--end::Content wrapper-->
